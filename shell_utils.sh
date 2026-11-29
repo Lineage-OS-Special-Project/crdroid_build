@@ -208,6 +208,15 @@ function _is_clean_only_invocation()
     done
 }
 
+# Clear an interactive terminal before a clean-only build. Terminal command
+# failures must not prevent the cleanup command from running.
+function _clear_terminal_for_clean_only()
+{
+    if [[ -t 0 && -t 1 && -n "${TERM:-}" && "${TERM}" != dumb ]]; then
+        clear && reset || true
+    fi
+}
+
 # Pretty print the build status and duration
 function _wrap_build()
 {
@@ -223,6 +232,7 @@ function _wrap_build()
 
     if [[ "${ANDROID_QUIET_BUILD:-}" == true ]]; then
       if _is_clean_only_invocation "${invocation_targets[@]}"; then
+        _clear_terminal_for_clean_only
         LOSP_CLEAN_ONLY_INVOCATION=true "$@"
       else
         "$@"
@@ -233,6 +243,7 @@ function _wrap_build()
 
     local start_time=$(date +"%s")
     if _is_clean_only_invocation "${invocation_targets[@]}"; then
+      _clear_terminal_for_clean_only
       LOSP_CLEAN_ONLY_INVOCATION=true "$@"
     else
       "$@"
