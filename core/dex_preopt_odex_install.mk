@@ -135,6 +135,9 @@ ifeq ($(LOCAL_MODULE_CLASS),APPS)
     $(my_dexpreopt_libs_compat_29) \
     $(my_dexpreopt_libs_compat_30)
 else
+  my_dexpreopt_libs_compat_28 :=
+  my_dexpreopt_libs_compat_29 :=
+  my_dexpreopt_libs_compat_30 :=
   my_dexpreopt_libs_compat :=
 endif
 
