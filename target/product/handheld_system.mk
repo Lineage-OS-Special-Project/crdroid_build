@@ -52,7 +52,6 @@ PRODUCT_PACKAGES += \
     EasterEgg \
     ExternalStorageProvider \
     FusedLocation \
-    GmsCompat \
     InputDevices \
     KeyChain \
     librs_jni \
@@ -132,3 +131,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Traceur for debug only
 PRODUCT_PACKAGES_ENG += \
     Traceur
+
+# Sandboxed Google Play: only for builds without privileged GMS
+ifeq ($(WITH_GMS),false)
+PRODUCT_PACKAGES += GmsCompat
+endif
